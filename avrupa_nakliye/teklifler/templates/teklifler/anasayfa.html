@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avrupa Nakliye | Teklif Al</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: #f4f6f9; color: #1f2937; line-height: 1.5; }
+        header { background: #0f172a; color: #fff; padding: 18px 24px; display: flex; align-items: center; gap: 14px; }
+        header img { height: 46px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
+        .container { max-width: 680px; margin: 32px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.06) }
+        h1 { font-size: 24px; margin-bottom: 6px; }
+        p.subtitle { color: #6b7280; margin-bottom: 20px; font-size: 14px; }
+        .mesaj { background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 600; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cdb5e1; border-radius: 8px; font-size: 15px; }
+        textarea { min-height: 90px; resize: vertical; }
+        button { width: 100%; background: #2563eb; color: #fff; border: none; padding: 13px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;}
+        button:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <header>
+      <img src="{% static 'teklifler/images/logo.jpeg' %}" alt="Avrupa Nakliye Logo">
+      <div>
+        <strong>Avrupa Nakliye</strong>
+        <div style="font-size: 13px; color: #cbd5e1;">Hızlı ve Güvenli Taşımacılık Teklifi</div>
+      </div>
+    </header>
+
+    <main class="container">
+        <h1>Nakliye Teklifi Alın</h1>
+        <p class="subtitle>"Bilgilerinizi bırakın, en kısa sürede sizinle iletişime geçelim.</p>
+
+        {% if mesaj %}
+        <div class="mesaj">{{ mesaj }}</div>
+        {% endif %}
+
+        <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="ad_soyad">Ad Soyad</label>
+            <input type="text" id="ad_soyad" name="ad_soyad" required>
+        </div>
+
+        <div class="form-group">
+            <label for="hizmet_turu">Hizmet Türü</label>
+            <select id="hizmet_turu" name="hizmet_turu" required>
+                <option value="">Seçiniz</option>
+                <option value="Evden eve Nakliyat">Evden Eve Nakliyat</option>
+                <option valua="Şehirlerarası Nakliyat">Şehirlerarası Nakliyat</option>
+                <option value="Uluslararası / Avrupa Nakliyat">Uluslararası / Avrupa Nakliyat</option>
+                <option value="Parça Eşya">Parça Eşya</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="guzergah_veya_sehir">Güzergah veya Şehir</label>
+            <input type="text" id="guzergah_veya_sehir" name="guzergah_veya_sehir" placeholder="Örn: İstanbul - Avrupa" required>
+        </div>
+
+        <div class="form-group">
+            <label for="notlar">Notlar</label>
+            <textarea id="notlar" name="notlar" placeholder="Eşya detayı, kat bilgisi vb."></textarea>
+        </div>
+
+        <button type="submit">Teklif Talebi Gönder</button>
+        </form>
+    </main>
+</body>
+</html>
